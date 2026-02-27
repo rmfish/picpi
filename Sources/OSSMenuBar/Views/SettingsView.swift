@@ -68,7 +68,7 @@ struct SettingsView: View {
                     Toggle("启用阿里云 CDN 图片参数", isOn: $viewModel.config.enableAliyunImageParams)
                     Toggle("开机自动运行", isOn: $viewModel.config.launchAtLogin)
 
-                    Text("可参考 iPic / PicList 的工作流：上传后直接复制可用链接")
+                    Text("推荐工作流：上传后直接复制可用链接")
                         .font(.caption)
                         .foregroundStyle(.secondary)
 

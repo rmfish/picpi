@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Swift Version
+        run: swift --version
+
+      - name: Build (Debug)
+        run: swift build -c debug
+
+      - name: Build (Release)
+        run: swift build -c release
+
+      - name: Package App (Unsigned)
+        run: ./scripts/package_app.sh --no-sign
+
+      - name: Upload App Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PicPi-app
+          path: dist/PicPi.app
