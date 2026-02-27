@@ -8,3 +8,7 @@ DerivedData/
 *.xcodeproj/xcuserdata/
 *.xcworkspace/xcuserdata/
 xcuserdata/
+
+# Python
+__pycache__/
+*.pyc
